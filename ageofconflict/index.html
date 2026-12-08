@@ -6,6 +6,9 @@
     <title>Ages of Conflict</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico" />
     <link rel="stylesheet" href="TemplateData/style.css" />
+    <style>
+      #unity-logo { width: 200px; height: 269px; background-size: contain }
+    </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -61,10 +64,11 @@
         dataUrl: buildUrl + "/v1.04.2w.data.unityweb",
         frameworkUrl: buildUrl + "/v1.04.2w.framework.js.unityweb",
         codeUrl: buildUrl + "/v1.04.2w.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
+        streamingAssetsUrl: new URL("StreamingAssets", document.baseURI).href, // document.URL is about:srcdoc here, so the loader's own new URL() throws on a relative value
         companyName: "JokuPelle",
         productName: "Ages of Conflict",
         productVersion: "1.04.2",
+        cacheControl: function () { return "no-store"; },
         showBanner: unityShowBanner,
       };
 
@@ -114,7 +118,8 @@
             };
           })
           .catch((message) => {
-            alert(message);
+            console.error(message);
+            unityShowBanner(String(message), "error");
           });
       };
       document.body.appendChild(script);
